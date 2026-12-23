@@ -1,0 +1,12 @@
+Stage,Method,Status in notebook
+Dimension reduction,Resize to 512x2048 grayscale normalize 0-1,Implemented
+Deskew,Canny + Hough lines median angle rotate if >0.5 deg,Implemented
+Grid removal,Adaptive threshold + morphological opening 40px kernels subtract,Implemented
+LOB features,100 binarization levels + entropy statistics,Computed but unused
+Segmentation,U-Net 64-1024 channels sigmoid,Defined; never trained or loaded
+Thresholding,Otsu on predicted mask,Implemented
+Vectorization,4x3 lead split column center-of-mass cubic gap fill,Implemented; layout assumed
+Scaling/filtering,Resample 5000 samples 0.5Hz HP 40Hz LP 50/60Hz notch Gaussian,Implemented; calibration assumed
+Training loop,Adam lr1e-4 BCE batch8 100 epochs plateau scheduler,Defined; never called; checkpoint path read-only
+Submission,Two guessed CSV formats,Defined; never run or verified
+Evaluation,SNR function (plain ratio),Defined; never called; no ground truth loaded
