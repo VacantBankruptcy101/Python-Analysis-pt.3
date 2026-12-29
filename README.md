@@ -33,3 +33,7 @@ The central finding: the notebook is a complete architectural scaffold for the c
 - Kaggle notebook: https://www.kaggle.com/code/vacantdaniel/physionet-challenge-2025-v4-1 (private at time of writing; notebook file included here)
 - Competition: PhysioNet Digitization of ECG Images (Kaggle), SNR-scored 12-lead digitization
 - Stack: Python, PyTorch, OpenCV, SciPy, scikit-learn, pandas
+
+## Fixed version (v5)
+
+`code/ecg_digitization.py` and `notebook/physionet-challenge-2025-v5-fixed.ipynb` contain the repaired pipeline: classical mask path until U-Net weights are trained/loaded (never random-weight predictions), writable checkpoint directory, correct 3×4 lead layout/order with 2.5 s cells and a 10 s lead-II rhythm strip, grid-spacing voltage calibration with correct polarity, dynamic-programming trace vectorization, the official `submission.parquet` schema (`{base_id}_{row_id}_{lead}`, validated against `test.csv`), and an implemented modified-SNR metric. On a synthetic rendered ECG page the classical path measures **14.09 dB** modified SNR (`python3 code/ecg_digitization.py`); 4 regression tests in `tests/` pass. That synthetic score is a sanity check, not a competition result — real performance still requires training/evaluating on the competition data.
